@@ -33,6 +33,8 @@ l3leaf:
     mlag_peer_ipv4_pool: 10.255.254.0/24
     mlag_peer_l3_ipv4_pool: 10.255.253.0/24
 
+    virtual_router_mac_address: 00:1c:73:00:00:99
+
   node_groups:
     - group: LEAF1_PAIR
       bgp_as: 65101
