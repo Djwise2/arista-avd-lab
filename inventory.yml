@@ -13,3 +13,7 @@ all:
           hosts:
             avd-leaf1a:
             avd-leaf1b:
+
+    NETWORK_SERVICES:
+      children:
+        L3LEAFS:
