@@ -1,0 +1,13 @@
+# AVD generated output
+intended/
+documentation/
+
+# Python
+__pycache__/
+*.pyc
+
+# Local/editor junk
+.vscode/
+.idea/
+*.swp
+*~

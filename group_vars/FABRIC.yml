@@ -1,0 +1,65 @@
+---
+fabric_name: FABRIC
+
+mgmt_gateway: 192.168.50.1
+
+spine:
+  defaults:
+    platform: vEOS-lab
+    loopback_ipv4_pool: 10.255.0.0/24
+
+  nodes:
+    - name: avd-spine1
+      id: 1
+      mgmt_ip: 192.168.50.81/24
+      bgp_as: 65001
+
+    - name: avd-spine2
+      id: 2
+      mgmt_ip: 192.168.50.82/24
+      bgp_as: 65002
+
+l3leaf:
+  defaults:
+    platform: vEOS-lab
+    loopback_ipv4_pool: 10.255.1.0/24
+    vtep_loopback_ipv4_pool: 10.255.2.0/24
+    uplink_ipv4_pool: 10.255.255.0/24
+
+    mlag_interfaces:
+      - Ethernet3
+      - Ethernet4
+
+    mlag_peer_ipv4_pool: 10.255.254.0/24
+    mlag_peer_l3_ipv4_pool: 10.255.253.0/24
+
+  node_groups:
+    - group: LEAF1_PAIR
+      bgp_as: 65101
+
+      nodes:
+        - name: avd-leaf1a
+          id: 1
+          mgmt_ip: 192.168.50.83/24
+          uplink_switches:
+            - avd-spine1
+            - avd-spine2
+          uplink_interfaces:
+            - Ethernet1
+            - Ethernet2
+          uplink_switch_interfaces:
+            - Ethernet1
+            - Ethernet1
+
+        - name: avd-leaf1b
+          id: 2
+          mgmt_ip: 192.168.50.84/24
+          uplink_switches:
+            - avd-spine1
+            - avd-spine2
+          uplink_interfaces:
+            - Ethernet1
+            - Ethernet2
+          uplink_switch_interfaces:
+            - Ethernet2
+            - Ethernet2

@@ -1,0 +1,15 @@
+
+---
+all:
+  children:
+    FABRIC:
+      children:
+        SPINES:
+          hosts:
+            avd-spine1:
+            avd-spine2:
+
+        L3LEAFS:
+          hosts:
+            avd-leaf1a:
+            avd-leaf1b:
