@@ -2,6 +2,10 @@
 # Global management and authentication policy
 
 aaa_settings:
+  authorization:
+    exec:
+      default: local
+
   local_users:
     - name: admin
       privilege: 15
