@@ -1,0 +1,23 @@
+---
+# Global management and authentication policy
+
+aaa_settings:
+  local_users:
+    - name: admin
+      privilege: 15
+      role: network-admin
+      sha512_password: "{{ lookup('ansible.builtin.file', '~/.config/avd-lab/admin-password.hash') }}"
+
+management_eapi:
+  enabled: true
+  enable_http: false
+  enable_https: true
+  vrfs:
+    - name: use_mgmt_interface_vrf
+      enabled: true
+
+ssh_settings:
+  enabled: true
+  vrfs:
+    - name: use_mgmt_interface_vrf
+      enabled: true
