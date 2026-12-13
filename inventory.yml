@@ -17,3 +17,7 @@ all:
     NETWORK_SERVICES:
       children:
         L3LEAFS:
+
+    CONNECTED_ENDPOINTS:
+      children:
+        L3LEAFS:

@@ -1,0 +1,27 @@
+---
+port_profiles:
+  - profile: LAB_USERS_ACCESS
+    mode: access
+    vlans: "110"
+    spanning_tree_portfast: edge
+
+servers:
+  - name: LAB-CLIENT01
+    adapters:
+      - endpoint_ports:
+          - eth0
+        switch_ports:
+          - Ethernet5
+        switches:
+          - avd-leaf1a
+        profile: LAB_USERS_ACCESS
+
+  - name: LAB-CLIENT02
+    adapters:
+      - endpoint_ports:
+          - eth0
+        switch_ports:
+          - Ethernet5
+        switches:
+          - avd-leaf1b
+        profile: LAB_USERS_ACCESS
