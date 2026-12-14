@@ -12,3 +12,8 @@ tenants:
             name: USERS
             enabled: true
             ip_address_virtual: 10.110.0.1/24
+
+          - id: 120
+            name: LAB_TEST
+            enabled: true
+            ip_address_virtual: 10.120.0.1/24
